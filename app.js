@@ -1,5 +1,5 @@
 'use strict';
-require('./app_server/models/db');
+require('./app_api/models/db');
 
 const express = require('express');
 const path = require('path');
@@ -19,6 +19,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use('/api', require('./app_api/routes/index'));
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
 app.use('/', pagesRouter);

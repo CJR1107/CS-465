@@ -1,22 +1,27 @@
 'use strict';
-const fs = require('node:fs');
-const path = require('node:path');
 
-const travel = (req, res, next) => {
-  try {
-    // Read the trip records from JSON while developing the customer website.
-    const tripsPath = path.join(__dirname, '..', '..', 'data', 'trips.json');
-    const trips = JSON.parse(fs.readFileSync(tripsPath, 'utf8'));
+const travel = async (req, res, next) => {
+    try {
+        const port = process.env.PORT || 3000;
+        const response = await fetch(
+            `http://127.0.0.1:${port}/api/trips`
+        );
 
-    res.render('travel', {
-      title: 'Travel Packages | Travlr Getaways',
-      isTravel: true,
-      trips,
-      year: new Date().getFullYear()
-    });
-  } catch (error) {
-    next(error);
-  }
+        if (!response.ok) {
+            throw new Error('Unable to retrieve trips');
+        }
+
+        const trips = await response.json();
+
+        res.render('travel', {
+            title: 'Travel Packages | Travlr Getaways',
+            isTravel: true,
+            trips,
+            year: new Date().getFullYear()
+        });
+    } catch (error) {
+        next(error);
+    }
 };
 
 module.exports = { travel };
