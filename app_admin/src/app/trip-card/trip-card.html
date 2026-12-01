@@ -1,0 +1,22 @@
+<div class="card h-100 shadow-sm">
+    <img [src]="trip.image.startsWith('/') ? trip.image : '/images/' + trip.image"
+         class="card-img-top"
+         style="height: 200px; object-fit: cover;"
+         [alt]="trip.name">
+
+    <div class="card-body">
+        <h5 class="card-title">{{ trip.name }}</h5>
+        <p class="text-muted">{{ trip.resort }}</p>
+        <p>{{ trip.length }}</p>
+        <p>Departure: {{ trip.start | date:'mediumDate':'UTC' }}</p>
+        <p>Price per person: {{ trip.perPerson }}</p>
+        <p>{{ trip.description }}</p>
+    </div>
+
+    <div class="card-footer bg-white d-flex gap-2">
+        <a [routerLink]="['/edit-trip', trip.code]"
+           class="btn btn-primary">Edit Trip</a>
+        <button class="btn btn-outline-danger"
+                (click)="deleteTrip()">Delete</button>
+    </div>
+</div>

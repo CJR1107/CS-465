@@ -5,3 +5,8 @@ node_modules/
 .env
 .DS_Store
 npm-debug.log*
+
+node_modules/
+.angular/
+dist/
+.DS_Store

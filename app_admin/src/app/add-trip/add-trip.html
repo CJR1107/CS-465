@@ -1,0 +1,55 @@
+<div class="card shadow-sm p-4 mx-auto" style="max-width: 750px">
+    <h2 class="mb-4">{{ title }}</h2>
+
+    @if (message) {
+        <p class="alert alert-danger">{{ message }}</p>
+    }
+
+    <form #tripForm="ngForm" (ngSubmit)="save()">
+        <div class="mb-3">
+            <label>Trip Code</label>
+            <input class="form-control" name="code" [(ngModel)]="trip.code" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Trip Name</label>
+            <input class="form-control" name="name" [(ngModel)]="trip.name" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Length</label>
+            <input class="form-control" name="length" [(ngModel)]="trip.length" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Start Date</label>
+            <input type="date" class="form-control" name="start" [(ngModel)]="trip.start" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Resort</label>
+            <input class="form-control" name="resort" [(ngModel)]="trip.resort" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Price Per Person</label>
+            <input class="form-control" name="perPerson" [(ngModel)]="trip.perPerson" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Image Filename</label>
+            <input class="form-control" name="image" [(ngModel)]="trip.image" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea class="form-control" name="description" [(ngModel)]="trip.description" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success" [disabled]="tripForm.invalid">
+            Save Trip
+        </button>
+
+        <a routerLink="/" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
