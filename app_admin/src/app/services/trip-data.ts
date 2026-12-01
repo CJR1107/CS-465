@@ -5,7 +5,7 @@ import { Trip } from '../models/trip';
 
 @Injectable({ providedIn: 'root' })
 export class TripData {
-    private apiUrl = '/api/trips';
+    private apiUrl = 'http://localhost:3000/api/trips';
 
     constructor(private http: HttpClient) {}
 

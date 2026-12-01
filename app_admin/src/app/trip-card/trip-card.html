@@ -1,5 +1,5 @@
 <div class="card h-100 shadow-sm">
-    <img [src]="trip.image.startsWith('/') ? trip.image : '/images/' + trip.image"
+    <img [src]="'http://localhost:3000' + (trip.image.startsWith('/') ? trip.image : '/images/' + trip.image)"
          class="card-img-top"
          style="height: 200px; object-fit: cover;"
          [alt]="trip.name">

@@ -1,9 +1,16 @@
 <nav class="navbar navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" routerLink="/">Travlr Getaways | Admin</a>
-    </div>
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      Travlr Getaways | Admin
+    </a>
+
+    @if (auth.isLoggedIn()) {
+      <button class="btn btn-outline-light"
+        (click)="logout()">Sign Out</button>
+    }
+  </div>
 </nav>
 
 <main class="container py-4">
-    <router-outlet></router-outlet>
+  <router-outlet></router-outlet>
 </main>
